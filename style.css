@@ -1,0 +1,445 @@
+:root {
+    --color-bg: #eaeaea;
+    --color-accent: slategray;
+    --color-text: rgb(60, 60, 60);
+    --color-text-dark: rgb(30, 30, 30);
+    --color-text-light: rgb(90, 90, 90);
+    --color-border: silver;
+    --color-origen: blue;
+    --color-destino: rgb(34, 160, 80);
+    --font-sans: "IBM Plex Sans", Helvetica, Arial, sans-serif;
+    --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+
+    --icono-avion: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="75" height="75" viewBox="0 0 24 24" fill="none" stroke="slategray" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><mask id="m"><rect width="24" height="24" fill="white"/><circle cx="17.2" cy="6.8" r="6.3" fill="black"/></mask><g mask="url(%23m)"><circle cx="9.5" cy="14.5" r="8"/><path d="M1.5 14.5h16"/><ellipse cx="9.5" cy="14.5" rx="3.4" ry="8"/></g><g transform="translate(10.2 -0.2) scale(.62)" stroke-width="2.4"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></g></svg>');
+    --icono-avion-inclinado: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="75" height="75" viewBox="0 0 24 24" fill="none" stroke="slategray" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>');
+    --icono-pasaporte: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="slategray" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg>');
+    --icono-pulgar: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="slategray" viewBox="0 0 16 16"><path d="M6.956 1.745C7.021.81 7.908.087 8.864.325l.261.066c.463.116.874.456 1.012.965.22.816.533 2.511.062 4.51a10 10 0 0 1 .443-.051c.713-.065 1.669-.072 2.516.21.518.173.994.681 1.2 1.273.184.532.16 1.162-.234 1.733q.086.18.138.363c.077.27.113.567.113.856s-.036.586-.113.856c-.039.135-.09.273-.16.404.169.387.107.819-.003 1.148a3.2 3.2 0 0 1-.488.901c.054.152.076.312.076.465 0 .305-.089.625-.253.912C13.1 15.522 12.437 16 11.5 16H8c-.605 0-1.07-.081-1.466-.218a4.8 4.8 0 0 1-.97-.484l-.048-.03c-.504-.307-.999-.609-2.068-.722C2.682 14.464 2 13.846 2 13V9c0-.85.685-1.432 1.357-1.615.849-.232 1.574-.787 2.132-1.41.56-.627.914-1.28 1.039-1.639.199-.575.356-1.539.428-2.59z"/></svg>');
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: linear-gradient(to bottom, var(--color-bg), white);
+}
+
+a {
+    color: var(--color-text-dark);
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    text-decoration-style: solid;
+}
+
+p {
+    margin-bottom: 1rem;
+    text-align: justify;
+    text-align-last: left;
+    letter-spacing: 0.01em;
+    hyphens: auto;
+    text-wrap: pretty;
+}
+
+em {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+}
+
+abbr {
+    font-size: 0.85em;
+    text-decoration: none;
+    cursor: help;
+}
+
+mark {
+    background: yellow;
+    color: inherit;
+}
+
+ul,
+ol {
+    margin-bottom: 1rem;
+    list-style-position: inside;
+}
+
+li {
+    margin-bottom: 0.25rem;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+h3 + p {
+    margin-top: 1rem;
+}
+
+hr {
+    margin: 2rem 0;
+    border: 2px solid #ccc;
+}
+
+.container {
+    width: 90%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Portada */
+header {
+    margin: 3rem 0 7rem;
+    text-align: center;
+}
+
+header h1::before {
+    content: "";
+    display: block;
+    width: calc(1.5rem + 5vw);
+    height: calc(1.5rem + 5vw);
+    margin: 0 auto;
+    background: var(--icono-avion) no-repeat center / contain;
+}
+
+header h1,
+header h2,
+header h3 {
+    color: var(--color-accent);
+}
+
+header h1 {
+    font-size: calc(1.1rem + 1.8vw);
+    font-weight: 700;
+    letter-spacing: 0.1rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+header h2 {
+    font-size: calc(1.1rem + 1.75vw);
+}
+
+header h3 {
+    margin-top: 0;
+    font-size: calc(1.1rem + 1.15vw);
+}
+
+header h4 {
+    margin-top: 1rem;
+    font-size: 1rem;
+}
+
+header h5 {
+    margin: 1rem 0 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05rem;
+}
+
+header + p {
+    font-size: 120%;
+    font-weight: 400;
+}
+
+/* Figuras */
+figure {
+    display: flex;
+    gap: 0.5rem;
+    width: calc(100% + 4vw);
+    margin: 0.5rem -2vw 2rem;
+}
+
+figure > div {
+    flex: 1;
+}
+
+figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.8rem;
+    color: #666;
+    text-indent: 2vw;
+}
+
+@media (orientation: portrait) {
+    figure {
+        flex-direction: column;
+    }
+}
+
+h3 {
+    margin-top: 3rem;
+}
+
+/* Gráficos, rankings y mapa */
+.ranking,
+#map {
+    width: calc(100% + 4vw);
+    margin: 0.5rem -2vw 1.5rem;
+}
+
+.ranking {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(1.4rem, 1fr));
+    gap: 0.2rem;
+    font: 400 0.5rem/1.25 var(--font-sans);
+    font-variant-numeric: tabular-nums;
+}
+
+.ranking span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-border);
+    border: 1px solid var(--color-border);
+}
+
+.ranking .entre {
+    color: black;
+    border-color: black;
+}
+
+.ranking .destino {
+    color: var(--color-destino);
+    border-color: var(--color-destino);
+    background: rgba(34, 160, 80, 0.15);
+    font-weight: bold;
+}
+
+.ranking .origen {
+    color: var(--color-origen);
+    border-color: var(--color-origen);
+    background: rgba(0, 0, 255, 0.1);
+    font-weight: bold;
+}
+
+.leaflet-container {
+    font-family: var(--font-sans);
+}
+
+.grafico {
+    width: calc(100% + 4vw);
+    max-width: none;
+    margin: 2.5rem -2vw;
+}
+
+#map {
+    height: 400px;
+}
+
+.leaflet-attribution-flag {
+    display: none !important;
+}
+
+/* Secciones */
+h2.destino,
+h2.pasaporte {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+h2.destino::before,
+h2.pasaporte::before {
+    content: "";
+    display: block;
+    margin: 5rem auto 1rem;
+    background: no-repeat center / contain;
+}
+
+h2.destino::before {
+    width: calc(1rem + 5vw);
+    height: calc(1rem + 5vw);
+    background-image: var(--icono-avion-inclinado);
+}
+
+h2.pasaporte::before {
+    width: calc(1rem + 2.5vw);
+    height: calc(1rem + 2.5vw);
+    margin-top: 3rem;
+    background-image: var(--icono-pasaporte);
+}
+
+.infografia {
+    display: block;
+    width: 100%;
+}
+
+/* Pie */
+footer {
+    margin-top: 10vh;
+    padding: 4rem 0;
+    background: white;
+}
+
+dl {
+    font-family: var(--font-sans);
+    font-size: 80%;
+    letter-spacing: 0.025rem;
+}
+
+dt {
+    padding-left: 1.2rem;
+    font-weight: 700;
+    background: var(--icono-pulgar) no-repeat 0 0.2rem / 0.9rem;
+}
+
+dd {
+    margin-top: 0.25rem;
+    font-size: 90%;
+    color: var(--color-text-light);
+}
+
+dd em {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-weight: 700;
+}
+
+#infografia-intercambio .step-group {
+    cursor: pointer;
+    outline: none;
+    opacity: 0;
+    animation: fadeInStep 0.5s ease-out forwards;
+}
+
+#infografia-intercambio .step-1 { animation-delay: 0.05s; }
+#infografia-intercambio .step-2 { animation-delay: 0.15s; }
+#infografia-intercambio .step-3 { animation-delay: 0.25s; }
+#infografia-intercambio .step-4 { animation-delay: 0.35s; }
+#infografia-intercambio .step-5 { animation-delay: 0.45s; }
+#infografia-intercambio .step-6 { animation-delay: 0.55s; }
+
+@keyframes fadeInStep {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#infografia-intercambio .card-bg {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        fill 0.25s ease,
+        stroke-width 0.2s ease,
+        filter 0.25s ease;
+}
+
+#infografia-intercambio .step-text {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#infografia-intercambio .node-circle {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.25s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+#infografia-intercambio .node-text {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+#infografia-intercambio .step-blue:hover .card-bg,
+#infografia-intercambio .step-blue:focus-visible .card-bg {
+    fill: #f0f8ff;
+    transform: translateX(6px);
+    filter: url(#card-shadow);
+}
+
+#infografia-intercambio .step-blue:hover .step-text,
+#infografia-intercambio .step-blue:focus-visible .step-text {
+    transform: translateX(6px);
+}
+
+#infografia-intercambio .step-blue:hover .node-circle,
+#infografia-intercambio .step-blue:focus-visible .node-circle {
+    transform: scale(1.16);
+    fill: #1b7ec2;
+}
+
+#infografia-intercambio .step-blue:hover .node-text,
+#infografia-intercambio .step-blue:focus-visible .node-text {
+    transform: scale(1.12);
+}
+
+/* Hover y focus (etapa final - verde) */
+#infografia-intercambio .step-green:hover .card-bg,
+#infografia-intercambio .step-green:focus-visible .card-bg {
+    fill: #effaf3;
+    transform: translateX(6px);
+    filter: url(#card-shadow);
+}
+
+#infografia-intercambio .step-green:hover .step-text,
+#infografia-intercambio .step-green:focus-visible .step-text {
+    transform: translateX(6px);
+}
+
+#infografia-intercambio .step-green:hover .node-circle,
+#infografia-intercambio .step-green:focus-visible .node-circle {
+    transform: scale(1.35);
+    fill: #157a3e;
+}
+
+/* Estado activo / seleccionado (al hacer clic) */
+#infografia-intercambio .step-blue.is-active .card-bg {
+    fill: #e3f2fd;
+    stroke: #1565c0;
+    stroke-width: 3.5;
+    transform: translateX(6px);
+    filter: url(#card-shadow);
+}
+
+#infografia-intercambio .step-blue.is-active .step-text {
+    transform: translateX(6px);
+}
+
+#infografia-intercambio .step-blue.is-active .node-circle {
+    fill: #1565c0;
+    transform: scale(1.15);
+}
+
+#infografia-intercambio .step-green.is-active .card-bg {
+    fill: #dcfce7;
+    stroke: #15803d;
+    stroke-width: 3.5;
+    transform: translateX(6px);
+    filter: url(#card-shadow);
+}
+
+#infografia-intercambio .step-green.is-active .step-text {
+    transform: translateX(6px);
+}
+
+#infografia-intercambio .step-green.is-active .node-circle {
+    fill: #15803d;
+    transform: scale(1.35);
+}
+
+#infografia-intercambio .dashed-connector {
+    animation: dashFlow 1.5s linear infinite;
+}
+
+@keyframes dashFlow {
+    to { stroke-dashoffset: -22; }
+}
